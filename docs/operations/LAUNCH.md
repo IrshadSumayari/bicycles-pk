@@ -23,7 +23,7 @@ These shape the policies and settings. Answer them first. Nothing below invents 
 
 | Decision | Where it ends up |
 | --- | --- |
-| **Warranty:** frame (years), parts and components (months), e-bike motor and battery, what voids it (racing, crashes, unauthorised modification), who honours it (you or the brand distributor), and what proof is needed | New *Warranty* policy page; spec field "Warranty" on each bike |
+| **Warranty:** frame (years), parts and components (months), e-bike motor and battery, what voids it (racing, crashes, unauthorised modification), who honours it (you or the brand distributor), and what proof is needed | Spec field "Warranty" on each bike; the homepage warranty USP. There is no separate warranty policy page |
 | **Returns for bikes:** window in days; unridden and boxed only?; who pays return delivery for a bulky item; assembly fee refundable? | *Returns and exchanges* page; POS **Settings → Return window** |
 | **Delivery:** cities served, base fee, bulky charge per bike, free-delivery threshold (does it apply to bikes?), typical delivery days | **Settings → Online orders**; *Pickup and delivery* page |
 | **Assembly:** offered? fee per bike? what's included (brakes, gears, first service?) | **Settings → Assembly per bike**; *Pickup and delivery* and *FAQ* pages |
@@ -36,7 +36,6 @@ These shape the policies and settings. Answer them first. Nothing below invents 
 
 All storefront pages live in `website/content/pages/index.json` and are edited through a pull request into `dev`.
 
-- [ ] **Add a Warranty policy page** (`/policies/warranty-policy`) from the decisions above. Link it from the footer and from the product page's *Delivery and returns* section.
 - [ ] **Returns and exchanges:** add the bike-specific rules (window, condition, packaging, return delivery for bulky items, whether assembly is refundable).
 - [ ] **Pickup and delivery:** cities, delivery times, the bulky charge, assembly, and that pickup bikes are assembled free.
 - [ ] **FAQ:** sizing (link `/fit-guide`), assembly, first service, warranty claims, COD.
@@ -79,7 +78,6 @@ These are deliberately left off until launch:
 - [ ] **Turn indexing on:** in `website/app/layout.tsx`, change `robots: { index: false, follow: false }` to `{ index: true, follow: true }`.
 - [ ] **Check `website/app/robots.ts`:** it allows `/`, disallows `/search` and points to `/sitemap.xml`. Keep it as is.
 - [ ] **Update the indexing note:** in `BICYCLES.md`, change "Search indexing stays off (`noindex`) until launch" to the launch date.
-- [ ] **Warranty page and footer link** from section 2.
 - [ ] **Release PR `dev → main`:** expect a conflict on the root `index.html`. `main` has the coming-soon page and `dev` has the POS app's `index.html`. Resolve it by keeping **dev's** version, and **delete `CNAME`** in the same PR. The domain moves to Vercel, so GitHub Pages must stop claiming it.
 
 Merge the release PR only during the cutover window in section 6. Merging deploys production (once its secrets exist) and removes the coming-soon page from `main`.
