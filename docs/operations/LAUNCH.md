@@ -23,7 +23,7 @@ These shape the policies and settings. Answer them first. Nothing below invents 
 
 | Decision | Where it ends up |
 | --- | --- |
-| **Warranty:** frame (years), parts and components (months), e-bike motor and battery, what voids it (racing, crashes, unauthorised modification), who honours it (you or the brand distributor), and what proof is needed | New *Warranty* policy page; spec field "Warranty" on each bike |
+| **Warranty:** frame (years), parts and components (months), e-bike motor and battery, what voids it (racing, crashes, unauthorised modification), who honours it (you or the brand distributor), and what proof is needed | Spec field "Warranty" on each bike; the homepage warranty USP. There is no separate warranty policy page |
 | **Returns for bikes:** window in days; unridden and boxed only?; who pays return delivery for a bulky item; assembly fee refundable? | *Returns and exchanges* page; POS **Settings → Return window** |
 | **Delivery:** cities served, base fee, bulky charge per bike, free-delivery threshold (does it apply to bikes?), typical delivery days | **Settings → Online orders**; *Pickup and delivery* page |
 | **Assembly:** offered? fee per bike? what's included (brakes, gears, first service?) | **Settings → Assembly per bike**; *Pickup and delivery* and *FAQ* pages |
@@ -36,7 +36,6 @@ These shape the policies and settings. Answer them first. Nothing below invents 
 
 All storefront pages live in `website/content/pages/index.json` and are edited through a pull request into `dev`.
 
-- [ ] **Add a Warranty policy page** (`/policies/warranty-policy`) from the decisions above. Link it from the footer and from the product page's *Delivery and returns* section.
 - [ ] **Returns and exchanges:** add the bike-specific rules (window, condition, packaging, return delivery for bulky items, whether assembly is refundable).
 - [ ] **Pickup and delivery:** cities, delivery times, the bulky charge, assembly, and that pickup bikes are assembled free.
 - [ ] **FAQ:** sizing (link `/fit-guide`), assembly, first service, warranty claims, COD.
@@ -79,7 +78,6 @@ These are deliberately left off until launch:
 - [ ] **Turn indexing on:** in `website/app/layout.tsx`, change `robots: { index: false, follow: false }` to `{ index: true, follow: true }`.
 - [ ] **Check `website/app/robots.ts`:** it allows `/`, disallows `/search` and points to `/sitemap.xml`. Keep it as is.
 - [ ] **Update the indexing note:** in `BICYCLES.md`, change "Search indexing stays off (`noindex`) until launch" to the launch date.
-- [ ] **Warranty page and footer link** from section 2.
 - [ ] **Release PR `dev → main`:** expect a conflict on the root `index.html`. `main` has the coming-soon page and `dev` has the POS app's `index.html`. Resolve it by keeping **dev's** version, and **delete `CNAME`** in the same PR. The domain moves to Vercel, so GitHub Pages must stop claiming it.
 
 Merge the release PR only during the cutover window in section 6. Merging deploys production (once its secrets exist) and removes the coming-soon page from `main`.
@@ -94,7 +92,7 @@ Follow [DEPLOY.md](./DEPLOY.md) sections 2–8 with the production names above. 
    - Shop production variables: the production `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`, plus `NEXT_PUBLIC_SITE_URL=https://bicycles.pk`.
    - **Do not set `SITE_ACCESS_KEY`** on production.
    - POS production variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-4. **First admin:** create the administrator in the production Supabase project with `app_private.bootstrap_admin` ([DEPLOY.md §8](./DEPLOY.md#8-first-login--immediately-before-sharing-links)), sign in to the POS and set up the authenticator app, then add the staff accounts. Confirm TOTP is enabled and the password minimum is 12 in the production Auth settings.
+4. **First admin:** create the administrator in the production Supabase project with `app_private.bootstrap_admin` ([DEPLOY.md §8](./DEPLOY.md#8-first-login--immediately-before-sharing-links)), sign in to the POS, then add the staff accounts. Confirm TOTP is enabled (the authenticator app is optional) and the password minimum is 12 in the production Auth settings.
 5. **Store settings** from section 1: online orders, COD limit, delivery, bulky, assembly and the return window. Card and wallet stay **off**.
 6. **Backups:** confirm Pro daily backups and schedule the off-site export ([BACKUP_AND_RESTORE.md](./BACKUP_AND_RESTORE.md)).
 
